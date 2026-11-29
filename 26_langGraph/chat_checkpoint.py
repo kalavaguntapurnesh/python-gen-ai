@@ -1,5 +1,7 @@
+import os
 from typing_extensions import TypedDict
 from typing import Annotated
+from urllib.parse import quote_plus
 from dotenv import load_dotenv
 from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph, START, END
@@ -46,7 +48,9 @@ graph = graph_builder.compile()
 def compile_graph_with_checkpointer(checkpointer):
     return graph_builder.compile(checkpointer=checkpointer)
 
-DB_URI = "mongodb://admin:admin@[::1]:27017/?authSource=admin"
+mongo_username = quote_plus(os.environ["MONGO_INITDB_ROOT_USERNAME"])
+mongo_password = quote_plus(os.environ["MONGO_INITDB_ROOT_PASSWORD"])
+DB_URI = f"mongodb://{mongo_username}:{mongo_password}@[::1]:27017/?authSource=admin"
 
 with MongoDBSaver.from_conn_string(DB_URI) as checkpointer:
     graph_with_checkpointer = compile_graph_with_checkpointer(checkpointer=checkpointer)
