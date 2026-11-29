@@ -24,3 +24,6 @@ Thumbs.db
 
 # Logs and local runtime files
 *.log
+
+# Local Docker Compose configuration
+26_langGraph/docker-compose.yml
