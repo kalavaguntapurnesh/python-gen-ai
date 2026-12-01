@@ -38,7 +38,17 @@ config = {
             "port" : 6333,
             "embedding_model_dims" : 1536
         }
-    }
+    },
+    
+    "graph_store" : {
+        "provider" : "neo4j",
+        "config" : {
+            "url": os.getenv("NEO_CONNECTION_URI"),
+            "username" : os.getenv("NEO_USERNAME"),
+            "password" : os.getenv("NEO_PASSWORD")
+        }
+    },
+    "enable_graph" : True
 }
 
 
