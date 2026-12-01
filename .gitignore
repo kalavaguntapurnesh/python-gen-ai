@@ -25,5 +25,8 @@ Thumbs.db
 # Logs and local runtime files
 *.log
 
+# Generated Qdrant database
+27_memAgent/qdrant_storage/
+
 # Local Docker Compose configuration
 26_langGraph/docker-compose.yml
